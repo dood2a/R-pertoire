@@ -1,0 +1,24 @@
+REPERTOIRE TELEPHONIQUE - GUIDE RAPIDE
+
+Ce dossier sert à mettre le répertoire en ligne UNE FOIS, pour l'installer sur un téléphone (Android ou iPhone) comme une vraie appli. Une fois installée, elle marche sans Internet. Le site hébergé est vide : aucun numéro n'y est stocké. Les numéros sont ajoutés sur chaque appareil par l'import.
+
+1. Mettre le dossier en ligne (gratuit)
+   Option la plus simple : Netlify Drop (app.netlify.com/drop). Glissez ce dossier entier, vous obtenez une adresse en https.
+   Autre option : GitHub Pages. Créez un dépôt, envoyez ces fichiers, activez Pages. Ne mettez JAMAIS le fichier repertoire-telephone.html (celui qui contient vos numéros) sur un site public.
+
+2. Installer sur le téléphone
+   Android (Chrome) : ouvrez l'adresse, menu des trois points, "Installer l'application" ou "Ajouter à l'écran d'accueil".
+   iPhone (Safari) : ouvrez l'adresse, bouton Partager, "Sur l'écran d'accueil". Ouvrez ensuite l'appli depuis l'icône (pas depuis Safari) : les données de l'icône sont séparées de celles de Safari.
+
+3. Mettre les numéros sur le téléphone
+   Sur l'ordinateur : Exporter, puis "Fichier .json" (ou "Copier le texte"). Envoyez-vous le fichier par mail.
+   Sur le téléphone, dans l'appli : écran vide, bouton "Importer mes numéros", "Choisir un fichier". Si le fichier est grisé, ouvrez-le, copiez le texte, collez-le dans la zone prévue.
+   Un récapitulatif s'affiche (nouveaux, modifiés, doublons), puis "Fusionner". Un retour en arrière reste possible dans Historique.
+
+4. Du téléphone vers l'ordinateur
+   Dans l'appli : Ressources, "Envoyer mes modifs vers le PC" (ouvre le partage : Mail, etc.). Sur le PC : Importer, puis Fusionner.
+
+5. Sans hébergement (Android surtout)
+   Le fichier repertoire-telephone.html contient déjà les numéros. Envoyez-le par mail, ouvrez-le depuis Fichiers avec Chrome : les numéros apparaissent directement. Sur iPhone, Safari ne sait pas ouvrir un fichier HTML local : passer par l'appli hébergée ci-dessus.
+
+Mise à jour du site : renvoyez le nouveau index.html au même endroit ; l'appli se met à jour toute seule dès qu'il y a du réseau.
