@@ -466,6 +466,7 @@
   .sb-btn:hover{text-decoration:underline;}
   footer.statusbar.warn .sb-btn{color:#9A3412; font-weight:600;}
   .sb-btn.off{color:#B91C1C; font-weight:700;}
+  .x-btn.v4-opt{min-height:44px; padding:0 16px; border:2px solid var(--x-green, #0B6B66); border-radius:22px; background:#fff; color:#0B4F4B; font-weight:600;}
 </style>
 </head>
 <body>
@@ -3012,8 +3013,9 @@
     container.appendChild(el("div", { class: "x-head" }, [
       el("div", { class: "x-titlebar" }, [
         el("h1", { class: "x-h1" }, ["Répertoire"]),
-        el("span", { class: "x-offline" }, [el("i"), "Disponible hors ligne · " + fmtStampTime(data.updatedAt)])
+        xBtn("⋯ Options", "v4-opt", openOptionsSheet)
       ]),
+      el("div", { class: "x-sub14" }, [el("span", { class: "x-offline" }, [el("i"), "Disponible hors ligne · " + countContacts(data) + " contacts · mis à jour " + fmtStampTime(data.updatedAt)])]),
       search, chips
     ]));
     if(countContacts(data) === 0){
@@ -3098,6 +3100,31 @@
   }
 
   // ---------- Vue Service (téléphone) ----------
+  function openOptionsSheet(){
+    openSheet("Options", function(body, foot, api){
+      var list = el("div", { class: "sh-list" });
+      function row(label, hint, act){
+        list.appendChild(el("button", { class: "x-li h48", type: "button", onclick: function(){ api.resolve(act); } }, [ xRowBody(label, hint), icon("right", 20) ]));
+      }
+      row("Mettre à jour les numéros", "Importer un fichier ou du texte, fusion sans rien perdre", "import");
+      row("Envoyer mes modifs vers le PC", "Partage par mail ou messagerie", "send");
+      row("État de la sauvegarde", "Quoi est enregistré, et où", "save");
+      row("Doublons", String(findDuplicateGroups(data).length) + " à vérifier", "dups");
+      row("Ajouter un groupe ou un hôpital", "Nouveau niveau en haut de l'annuaire", "addhop");
+      row("Réglages", "", "reg");
+      body.appendChild(list);
+      body.appendChild(el("p", { class: "x-sub14", style: "margin-top:14px;" }, ["Pour modifier un numéro : ouvrez le service (ou une fiche), puis « Gérer » ou « Modifier »."]));
+      foot.appendChild(xBtn("Fermer", "", function(){ api.resolve(null); }));
+    }, null).then(function(act){
+      if(act === "import") openImportScreen();
+      else if(act === "send") sendFile(JSON.stringify(data, null, 2), "repertoire-telephone-" + new Date().toISOString().slice(0, 10) + ".json", "text/plain");
+      else if(act === "save") openSaveInfo();
+      else if(act === "dups") openDoublons();
+      else if(act === "addhop") addHopital();
+      else if(act === "reg") openReglages();
+    });
+  }
+
   function buildService(container, node){
     var parent = parentTarget(node);
     var st = nodeStats(node);
